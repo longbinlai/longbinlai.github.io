@@ -54,7 +54,7 @@ TEXT = {
 '01 / Engineering':'01 / 工程实践','Systems & open source':'系统与开源','All projects ↗':'全部项目 ↗',
 'Featured open-source project':'精选开源项目',
 'A graph-native data engine for agentic applications. Graph, vector, and full-text retrieval over the same transactional data, embedded in your application or running as a service.':'面向智能体应用的图原生数据引擎。在同一份事务数据上统一进行图、向量与全文检索，可嵌入应用，也可作为独立服务运行。',
-'Explore NeuG ↗':'了解 NeuG ↗','Source code ↗':'源代码 ↗',
+'Riemann Proof Atlas ↗':'黎曼证明星图 ↗','Explore NeuG ↗':'了解 NeuG ↗','Source code ↗':'源代码 ↗',
 'STRUCTURE':'图结构','SEMANTICS':'语义','KEYWORDS':'关键词',
 '02 / Research':'02 / 学术研究','Selected publications':'代表论文','All publications ↗':'全部论文 ↗',
 '03 / Notes':'03 / 思考与记录','Recent writing':'近期文章','All writing ↗':'全部文章 ↗',
@@ -102,7 +102,7 @@ class Translator(HTMLParser):
         out=[]
         for key,value in attrs:
             if value is None:out.append(key);continue
-            if key in ['src', 'href'] and value.startswith('/presentations/neug/'):
+            if key in ['src', 'href'] and value.startswith(('/presentations/neug/', 'https://longbinlai.github.io/riemann-atlas/')):
                 value=value.replace('lang=en','lang=zh')
             elif tag=='html' and key=='lang':value='zh-CN'
             elif key == 'content' and not value.startswith('https://longbinlai.github.io'):
