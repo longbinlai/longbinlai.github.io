@@ -54,6 +54,8 @@ TEXT = {
 '01 / Engineering':'01 / 工程实践','Systems & open source':'系统与开源','All projects ↗':'全部项目 ↗',
 'Featured open-source project':'精选开源项目',
 'A graph-native data engine for agentic applications. Graph, vector, and full-text retrieval over the same transactional data, embedded in your application or running as a service.':'面向智能体应用的图原生数据引擎。在同一份事务数据上统一进行图、向量与全文检索，可嵌入应用，也可作为独立服务运行。',
+'Interactive atlas':'交互式星图',
+'Explore the proof of the Riemann hypothesis in 23 steps. Each step links the mathematical argument to papers and Lean code.':'沿着 23 个步骤阅读黎曼猜想的证明，查看每一步的数学思路、论文出处和 Lean 代码。',
 'Riemann Proof Atlas ↗':'黎曼证明星图 ↗','Explore NeuG ↗':'了解 NeuG ↗','Source code ↗':'源代码 ↗',
 'STRUCTURE':'图结构','SEMANTICS':'语义','KEYWORDS':'关键词',
 '02 / Research':'02 / 学术研究','Selected publications':'代表论文','All publications ↗':'全部论文 ↗',

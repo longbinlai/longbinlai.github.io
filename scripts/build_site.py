@@ -172,14 +172,19 @@ def build():
         talk_rows.append(f'<article class="talk-entry"><p class="eyebrow">{E(meta)}</p><h2><a href="{d["route"]}">{E(d["title"])}</a></h2><p class="talk-location">{E(d.get("location", ""))}</p><p class="muted">{E(summary)}</p>{resources(d)}</article>')
     write('/talk/', 'Talks', '<section class="page">' + section_head('Presentations & materials', 'Talks') + '<p class="muted">Talks, courses, and presentation materials.</p>' + ''.join(talk_rows) + '</section>')
     names={'interactive':'GraphScope Interactive','gaia':'GAIA','gopt':'GOpt','glogs':'GLogS','patmat':'PatMat'}
-    project_html=''
+    project_html = (
+        '<article class="project"><p class="eyebrow">Interactive atlas</p>'
+        '<h3><a href="https://longbinlai.github.io/riemann-atlas/?lang=en">Riemann Proof Atlas ↗</a></h3>'
+        '<p>Explore the proof of the Riemann hypothesis in 23 steps. Each step links the mathematical argument '
+        'to papers and Lean code.</p></article>'
+    )
     for d in projects:
         name=names.get(d['source'].parent.name,d['title'])
         project_html+=f'<article class="project"><p class="eyebrow">{E(" / ".join(d.get("tags",[])[:2]))}</p><h3><a href="{d["route"]}">{E(name)} ↗</a></h3><p>{E(d.get("summary",""))}</p>{resources(d)}</article>'
     write('/project/','Projects','<section class="page">'+section_head('Open source & systems','Projects')+ '<div class="project-grid">'+project_html+'</div></section>')
     education=''.join(f'<li><strong>{E(c["course"])}</strong><span>{E(c["institution"])} · {c["year"]}</span></li>' for c in profile['education']['courses'])
     social='<div class="social"><a class="text-link" href="#contact">Connect ↗</a><a class="text-link" href="https://scholar.google.com/citations?user=iz2jcMYAAAAJ&amp;hl=en">Google Scholar ↗</a><a class="text-link" href="https://github.com/longbinlai">GitHub ↗</a><a class="text-link" href="/files/cv.pdf">CV ↗</a></div>'
-    feature='<article class="feature"><div><p class="eyebrow">Featured open-source project</p><h3>NeuG</h3><p>A graph-native data engine for agentic applications. Graph, vector, and full-text retrieval over the same transactional data, embedded in your application or running as a service.</p><div class="social"><a class="text-link" href="https://neug.io/">Explore NeuG ↗</a><a class="text-link" href="https://github.com/alibaba/neug">Source code ↗</a><a class="text-link" href="https://longbinlai.github.io/riemann-atlas/?lang=en">Riemann Proof Atlas ↗</a></div></div>'+graph()+'</article>'
+    feature='<article class="feature"><div><p class="eyebrow">Featured open-source project</p><h3>NeuG</h3><p>A graph-native data engine for agentic applications. Graph, vector, and full-text retrieval over the same transactional data, embedded in your application or running as a service.</p><div class="social"><a class="text-link" href="https://neug.io/">Explore NeuG ↗</a><a class="text-link" href="https://github.com/alibaba/neug">Source code ↗</a></div></div>'+graph()+'</article>'
     body=f'''<section class="hero" aria-labelledby="intro-title"><div><p class="eyebrow">Researcher & engineer · Graphs / Data / AI</p><h1 id="intro-title">Longbin (Robin) Lai<span style="color:var(--accent)">.</span></h1><p class="lead">Building systems that make<br>connected data useful.</p><p class="intro">{E(profile['role'])} at {E(profile['organizations'][0]['name'])}. My work spans graph databases, distributed processing, query optimization, and applications of large language models.</p>{social}</div><img class="portrait" src="/assets/avatar.jpg" width="168" height="168" alt="Portrait of Longbin Lai"></section>
 <section class="section" id="work">{section_head('01 / Engineering','Systems & open source','/project/','All projects')}{feature}<div class="project-grid">{project_html}</div></section>
 <section class="section" id="research">{section_head('02 / Research','Selected publications','/publication/','All publications')} {''.join(paper(next(d for d in pubs if d['source'].parent.name==slug)) for slug in ['lyu-2025-sigmod','lai-2025-sigmod','graphscope-2024','lai-2023-atc','graphscope-nsdi'])}</section>
